@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img">
+
+<defs>
+  <linearGradient id="grad" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#7dcfff"/><stop offset=".35" stop-color="#7aa2f7"/><stop offset=".7" stop-color="#bb9af7"/><stop offset="1" stop-color="#f7768e"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bb9af7" stop-opacity=".28"/><stop offset="1" stop-color="#bb9af7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dcfff" stop-opacity=".18"/><stop offset="1" stop-color="#7dcfff" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#3b4261" opacity=".55"/></pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".45"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bb9af7"/></marker>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; } .mono { font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace; }
+  .flow { stroke-dasharray: 6 8; animation: dash 1.4s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -28; } }
+  .grow { transform-box: fill-box; transform-origin: left; animation: grow 2.4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  .blink { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+<rect width="1200" height="640" rx="22" fill="#1a1b26"/>
+<rect width="1200" height="640" rx="22" fill="url(#dots)"/>
+<text x="48" y="62" class="sans" font-size="26" font-weight="800" fill="#c0caf5">How ferret works</text>
+<text x="48" y="90" class="sans" font-size="15" fill="#737aa2">Everything runs on your Mac over the USB cable. Nothing is installed on the iPhone, nothing leaves your computer.</text>
+<g filter="url(#shadow)"><rect x="48" y="130" width="250" height="150" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="48" y="144" width="4" height="122" rx="2" fill="#7dcfff"/>
+<circle cx="82" cy="162" r="14" fill="#7dcfff"/><text x="82" y="167" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#1a1b26">1</text>
+<text x="106" y="168" class="sans" font-size="18" font-weight="750" fill="#c0caf5">📱  iPhone</text>
+<text x="70" y="198" class="sans" font-size="14.5" fill="#737aa2">USB cable, unlocked,</text>
+<text x="70" y="221" class="sans" font-size="14.5" fill="#737aa2">“Trust This Computer”</text>
+<text x="70" y="244" class="sans" font-size="14.5" fill="#737aa2">lockdown · usbmux</text>
+<g filter="url(#shadow)"><rect x="48" y="310" width="250" height="150" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="48" y="324" width="4" height="122" rx="2" fill="#7aa2f7"/>
+<circle cx="82" cy="342" r="14" fill="#7aa2f7"/><text x="82" y="347" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#1a1b26">2</text>
+<text x="106" y="348" class="sans" font-size="18" font-weight="750" fill="#c0caf5">⚡  Scan</text>
+<text x="70" y="378" class="sans" font-size="14.5" fill="#737aa2">storage in ~1 second</text>
+<text x="70" y="401" class="sans" font-size="14.5" fill="#737aa2">per-app sizes in the</text>
+<text x="70" y="424" class="sans" font-size="14.5" fill="#737aa2">background (~20 s, cached)</text>
+<g filter="url(#shadow)"><rect x="48" y="490" width="250" height="120" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="48" y="504" width="4" height="92" rx="2" fill="#bb9af7"/>
+<circle cx="82" cy="522" r="14" fill="#bb9af7"/><text x="82" y="527" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#1a1b26">3</text>
+<text x="106" y="528" class="sans" font-size="18" font-weight="750" fill="#c0caf5">🔎  Diagnose</text>
+<text x="70" y="558" class="sans" font-size="14.5" fill="#737aa2">what is apps, what is</text>
+<text x="70" y="581" class="sans" font-size="14.5" fill="#737aa2">photos &amp; System Data</text>
+<g filter="url(#shadow)"><rect x="400" y="130" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="400" y="144" width="4" height="78" rx="2" fill="#9ece6a"/>
+<text x="422" y="168" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Clean</text>
+<text x="422" y="198" class="sans" font-size="14.5" fill="#737aa2">crash &amp; analytics logs (archived first)</text>
+<text x="422" y="221" class="sans" font-size="14.5" fill="#737aa2">reset heavy apps + reinstall list</text>
+<rect x="707.34" y="146" width="105" height="23" rx="11.5" fill="#9ece6a"/><text x="760" y="160.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">SAFE · MEDIUM</text>
+<g filter="url(#shadow)"><rect x="400" y="252" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="400" y="266" width="4" height="78" rx="2" fill="#7aa2f7"/>
+<text x="422" y="290" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Restart from the Mac</text>
+<text x="422" y="320" class="sans" font-size="14.5" fill="#737aa2">iOS clears temp files on boot,</text>
+<text x="422" y="343" class="sans" font-size="14.5" fill="#737aa2">ferret re-measures by itself</text>
+<rect x="768.72" y="268" width="43" height="23" rx="11.5" fill="#7aa2f7"/><text x="790" y="282.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">SAFE</text>
+<g filter="url(#shadow)"><rect x="400" y="374" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="400" y="388" width="4" height="78" rx="2" fill="#e0af68"/>
+<text x="422" y="412" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Force iOS to purge caches</text>
+<text x="422" y="442" class="sans" font-size="14.5" fill="#737aa2">filler file pushes iOS to drop purgeable</text>
+<text x="422" y="465" class="sans" font-size="14.5" fill="#737aa2">cache, filler is always deleted</text>
+<rect x="714.16" y="390" width="98" height="23" rx="11.5" fill="#e0af68"/><text x="763" y="404.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">EXPERIMENTAL</text>
+<g filter="url(#shadow)"><rect x="400" y="496" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="400" y="510" width="4" height="78" rx="2" fill="#f7768e"/>
+<text x="422" y="534" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Refresh the iPhone</text>
+<text x="422" y="564" class="sans" font-size="14.5" fill="#737aa2">encrypted backup → verify → you erase</text>
+<text x="422" y="587" class="sans" font-size="14.5" fill="#737aa2">→ restore. The real System Data fix.</text>
+<rect x="720.98" y="512" width="91" height="23" rx="11.5" fill="#f7768e"/><text x="766" y="526.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">THE BIG ONE</text>
+<g filter="url(#shadow)"><rect x="930" y="250" width="222" height="240" rx="14" fill="#24283b" stroke="#3b4261"/></g>
+<rect x="930" y="264" width="4" height="212" rx="2" fill="#ff9e64"/>
+<circle cx="964" cy="282" r="14" fill="#ff9e64"/><text x="964" y="287" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#1a1b26">5</text>
+<text x="988" y="288" class="sans" font-size="18" font-weight="750" fill="#c0caf5">📊  Before / After</text>
+<text x="952" y="318" class="sans" font-size="14.5" fill="#737aa2">GB and % for every run</text>
+<text x="952" y="341" class="sans" font-size="14.5" fill="#737aa2">dry-run shows the estimate</text>
+<text x="952" y="364" class="sans" font-size="14.5" fill="#737aa2">apply shows the real delta</text>
+<text x="952" y="387" class="sans" font-size="14.5" fill="#737aa2">history chart over time</text>
+<rect x="930" y="130" width="125" height="25" rx="12.5" fill="#9ece6a"/><text x="992" y="146.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#1a1b26">DRY-RUN FIRST</text>
+<rect x="930" y="168" width="199" height="24" rx="12.0" fill="#bb9af7"/><text x="1029" y="183.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1a1b26">ASKS BEFORE EVERY CHANGE</text>
+<text x="400" y="118" class="mono" font-size="13" font-weight="700" fill="#737aa2">4 · PICK A TOOL</text>
+<path d="M173,282 L173,306" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M173,462 L173,486" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M300,550 L349,550" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M349,183 L349,549" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M349,183 L396,183" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M832,183 L881,183" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M349,305 L396,305" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M832,305 L881,305" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M349,427 L396,427" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M832,427 L881,427" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M349,549 L396,549" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<path d="M832,549 L881,549" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M881,183 L881,549" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round" class="flow"/>
+<path d="M881,370 L926,370" fill="none" stroke="#bb9af7" stroke-opacity=".8" stroke-width="2.2" class="flow" marker-end="url(#arrow)"/>
+<circle cx="349" cy="183" r="4" fill="#bb9af7"/>
+<circle cx="349" cy="305" r="4" fill="#bb9af7"/>
+<circle cx="349" cy="427" r="4" fill="#bb9af7"/>
+<circle cx="349" cy="549" r="4" fill="#bb9af7"/>
+<circle cx="349" cy="550" r="4" fill="#bb9af7"/>
+<circle cx="881" cy="183" r="4" fill="#bb9af7"/>
+<circle cx="881" cy="305" r="4" fill="#bb9af7"/>
+<circle cx="881" cy="427" r="4" fill="#bb9af7"/>
+<circle cx="881" cy="549" r="4" fill="#bb9af7"/>
+<rect x=".5" y=".5" width="1199" height="639" rx="22" fill="none" stroke="#3b4261"/>
+</svg>
