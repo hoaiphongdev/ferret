@@ -24,7 +24,7 @@ Dữ liệu hệ thống phình to. Bước nào cũng **dry-run trước** và 
 curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash
 ```
 
-Rồi cắm iPhone, mở khoá, bấm **Tin cậy**, và chạy:
+Rồi [kết nối iPhone với Mac](#-kết-nối-iphone-với-mac) và chạy:
 
 ```bash
 ferret
@@ -35,6 +35,33 @@ Lần đầu mở, ferret hỏi ngôn ngữ (Tiếng Việt / English) một l�
 <div align="center">
 <img src="docs/screenshots/vi-overview.png" alt="Tổng quan: thanh dung lượng, app giữ nhiều dữ liệu, nhận định" width="100%">
 </div>
+
+## 🔌 Kết nối iPhone với Mac
+
+<img src="docs/connect-vi.svg" alt="Cắm cáp, mở khoá, bấm Tin cậy, chạy ferret" width="100%">
+
+1. **Cắm iPhone vào Mac** bằng cáp có truyền dữ liệu. Cáp đi kèm máy là dùng được; một số cáp rẻ chỉ sạc được thôi. USB‑C hay Lightning đều được, cắm cổng nào, qua hub cũng được.
+2. **Mở khoá iPhone** và để màn hình sáng.
+3. **Chỉ lần đầu**, iPhone hỏi **“Tin cậy máy tính này?”**. Bấm **Tin cậy** rồi nhập mật mã.
+4. **Chạy `ferret`.** Tên iPhone hiện ở góc trên bên phải, thanh dung lượng hiện sau khoảng 1 giây.
+
+> **Kiểm tra nhanh:** khi kết nối được, iPhone cũng hiện ở thanh bên trái của Finder.
+> ferret cần cắm cáp; chưa hỗ trợ kết nối qua Wi‑Fi.
+
+<details>
+<summary><b>🩺 ferret không thấy iPhone?</b></summary>
+
+<br>
+
+| ferret báo | Cách xử lý |
+|---|---|
+| *Không thấy iPhone* | Mở khoá máy. Thử cáp khác hoặc cổng khác (cáp chỉ sạc không truyền dữ liệu). Xem iPhone có hiện trong thanh bên của Finder không. |
+| *iPhone đang khoá* | Mở khoá màn hình rồi bấm <kbd>r</kbd>. |
+| *iPhone chưa tin cậy máy Mac này* | Rút cáp, cắm lại, mở khoá, bấm **Tin cậy**. Lỡ bấm **Không tin cậy**? Trên iPhone: Cài đặt → Cài đặt chung → Chuyển hoặc đặt lại iPhone → Đặt lại → **Đặt lại vị trí & quyền riêng tư** (việc này cũng đặt lại quyền vị trí của các app), rồi cắm lại. |
+| Cắm hai iPhone cùng lúc | ferret dùng máy đầu tiên. Chọn máy bằng `ferret --udid <UDID>`. Trong Finder, chọn iPhone rồi bấm vào dòng dưới tên máy cho tới khi hiện UDID. |
+| iPhone hỏi mật mã trong lúc làm mới máy | Bình thường: bật mã hoá backup và khôi phục đều cần mật mã. |
+
+</details>
 
 ## ✨ Có gì
 

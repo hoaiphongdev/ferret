@@ -24,7 +24,7 @@ that really clears bloated System Data. Every step is **dry-run first** and show
 curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash
 ```
 
-Then plug in your iPhone, unlock it, tap **Trust**, and run:
+Then [connect your iPhone](#-connect-your-iphone) and run:
 
 ```bash
 ferret
@@ -35,6 +35,33 @@ The first launch asks for your language (Tiếng Việt / English) once and reme
 <div align="center">
 <img src="docs/screenshots/en-overview.png" alt="ferret overview: storage bar, largest app data, insights" width="100%">
 </div>
+
+## 🔌 Connect your iPhone
+
+<img src="docs/connect-en.svg" alt="Plug in, unlock, tap Trust, run ferret" width="100%">
+
+1. **Plug the iPhone into the Mac** with a cable that carries data. The one that came with the phone works; some cheap cables only charge. USB‑C or Lightning, any port, a hub is fine.
+2. **Unlock the iPhone** and leave the screen on.
+3. **The first time only**, the iPhone asks **“Trust This Computer?”**. Tap **Trust** and enter your passcode.
+4. **Run `ferret`.** The phone's name shows at the top right and the storage bar fills in within a second.
+
+> **Quick check:** when the connection works, the iPhone also appears in the Finder sidebar.
+> ferret needs the cable; Wi‑Fi sync is not supported.
+
+<details>
+<summary><b>🩺 ferret can't see the iPhone?</b></summary>
+
+<br>
+
+| ferret says | Do this |
+|---|---|
+| *No iPhone found* | Unlock the phone. Try another cable or port (charge‑only cables carry no data). Check the iPhone shows in the Finder sidebar. |
+| *iPhone is locked* | Unlock the screen, then press <kbd>r</kbd>. |
+| *This iPhone does not trust this Mac yet* | Unplug, plug back in, unlock, tap **Trust**. Tapped **Don’t Trust** by mistake? On the iPhone: Settings → General → Transfer or Reset iPhone → Reset → **Reset Location & Privacy** (this also resets apps' location permissions), then plug in again. |
+| Two iPhones plugged in | ferret uses the first one. Pick one with `ferret --udid <UDID>`. In Finder, select the iPhone and click the line under its name until it shows the UDID. |
+| The iPhone asks for its passcode during the refresh wizard | That is expected: turning on backup encryption and restoring both need it. |
+
+</details>
 
 ## ✨ What you get
 
