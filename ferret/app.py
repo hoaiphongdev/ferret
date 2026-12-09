@@ -123,8 +123,8 @@ class Ferret(App):
                         yield Static(id="clean-summary")
                         yield ProgressBar(id="progress", show_eta=False)
                         with Horizontal(id="clean-actions"):
-                            yield Button("Dry-run  d", id="btn-dry", variant="success")
-                            yield Button(tr('Dọn thật  a'), id="btn-apply", variant="error")
+                            yield Button("Dry-run (d)", id="btn-dry", variant="success")
+                            yield Button(tr('Dọn thật (a)'), id="btn-apply", variant="error")
             with TabPane(tr('Công cụ'), id="tools"):
                 with VerticalScroll():
                     with Vertical(classes="tool", id="tool-restart"):
@@ -135,13 +135,13 @@ class Ferret(App):
                         yield Button(tr('Bắt đầu ép dọn cache'), id="btn-purge", variant="warning")
                     with Vertical(classes="tool", id="tool-refresh"):
                         yield Static(id="tool-refresh-text")
-                        yield Button(tr('Mở trình làm mới iPhone  w'), id="btn-refresh", variant="error")
+                        yield Button(tr('Mở trình làm mới iPhone (w)'), id="btn-refresh", variant="error")
             with TabPane(tr('Làm trên iPhone'), id="guide"):
                 with Horizontal():
                     yield SelectionList[int](id="guide-steps")
                     with Vertical(id="guide-side"):
                         yield Static(id="guide-detail")
-                        yield Button(tr('📏 Đo lại  m'), id="btn-measure", variant="primary")
+                        yield Button(tr('📏 Đo lại (m)'), id="btn-measure", variant="primary")
                         yield Static(id="guide-delta")
             with TabPane(tr('Lịch sử'), id="history"):
                 with Vertical():

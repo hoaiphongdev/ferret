@@ -95,7 +95,7 @@ class ResultScreen(ModalScreen[None]):
                     table.add_row(name, Text(human(size), style="bold #9ece6a" if size else "#565f89"), note)
                 yield Static(table, id="result-table")
             with Horizontal(id="result-actions"):
-                yield Button(tr('Đóng  ⏎'), id="close", variant="primary")
+                yield Button(tr('Đóng (Enter)'), id="close", variant="primary")
 
     def on_button_pressed(self, _: Button.Pressed) -> None:
         self.dismiss()
@@ -134,7 +134,7 @@ class ConfirmScreen(ModalScreen[bool]):
             body.append(f"\n\n{foot}", Style(color="#565f89"))
             yield Static(body)
             with Horizontal(id="confirm-actions"):
-                yield Button(tr('Huỷ'), id="cancel")
+                yield Button(tr('Huỷ (Esc)'), id="cancel")
                 yield Button(tr('Tiếp tục'), id="ok", variant="error")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:

@@ -56,7 +56,7 @@ class PurgeScreen(ModalScreen[purge.PurgeResult | None]):
             yield ProgressBar(id="purge-bar", show_eta=False)
             yield Static(id="purge-stats")
             with Horizontal(classes="actions"):
-                yield Button(tr('Dừng  esc'), id="stop", variant="warning")
+                yield Button(tr('Dừng (Esc)'), id="stop", variant="warning")
 
     def on_mount(self) -> None:
         self.run()
