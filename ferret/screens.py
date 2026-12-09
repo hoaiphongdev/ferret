@@ -105,6 +105,7 @@ class ConfirmScreen(ModalScreen[bool]):
     BINDINGS = [("escape", "cancel", tr('Huỷ'))]
 
     KINDS = {
+        "apply": (tr('BẬT DỌN THẬT'), tr('Đang ở chế độ DRY-RUN nên chưa có gì thay đổi. Tiếp tục: ferret mở lại ở chế độ --apply (vẫn đọc lại iPhone), rồi bạn bấm lại nút. Mỗi thao tác vẫn hỏi xác nhận riêng trước khi làm.')),
         "clean": (tr('DỌN THẬT'), tr('Crash log được kéo về Mac lưu trữ trước. App bị gỡ được ghi vào danh sách kèm link App Store để cài lại.')),
         "restart": (tr('KHỞI ĐỘNG LẠI'), tr('iPhone sẽ tắt và bật lại. Khi máy lên, mở khoá để ferret đo lại.')),
         "purge": (tr('ÉP DỌN CACHE'), tr('Trong lúc chạy iPhone gần đầy: có thể chậm hoặc app tự đóng. Giữ cáp cắm. Bấm Dừng bất cứ lúc nào, file mồi luôn được xoá.')),
@@ -130,7 +131,8 @@ class ConfirmScreen(ModalScreen[bool]):
                 body.append(f"{name}  ", Style(color="#c0caf5"))
                 if size:
                     body.append(human(size), Style(color="#9ece6a", bold=True))
-                body.append(f"  [{risk}]", Style(color="#565f89"))
+                if risk:
+                    body.append(f"  [{risk}]", Style(color="#565f89"))
             body.append(f"\n\n{foot}", Style(color="#565f89"))
             yield Static(body)
             with Horizontal(id="confirm-actions"):

@@ -78,7 +78,7 @@ Per-app sizes fill in at the back (~20 s) and are cached for next time.
 
 **🧹 Clean with a safety net**<br>
 Crash and analytics logs are archived to your Mac first, then removed. Heavy apps can be
-reset (removed from the Mac), with a reinstall list of App Store links written *before* anything goes.
+deleted and reinstalled (removed from the Mac), with a reinstall list of App Store links written *before* anything goes.
 
 </td>
 </tr>
@@ -90,7 +90,7 @@ reset (removed from the Mac), with a reinstall list of App Store links written *
 <td width="50%" valign="top">
 
 **🛠 Tools that go further**<br>
-Restart the phone from the Mac and re-measure automatically. Force iOS to purge caches with a
+Restart the phone from the Mac and re-measure automatically. Force iOS to purge caches (unproven, it is measured before/after) with a
 temporary filler file that is *always* deleted. Or run the full refresh wizard.
 
 </td>
@@ -131,7 +131,7 @@ Open it with <kbd>w</kbd> or the **Tools** tab.
 
 | Command | What it does |
 |---|---|
-| `ferret` | Open the dashboard in **dry-run** mode: look around, nothing is deleted |
+| `ferret` | Open the dashboard in **dry-run** mode: look around, nothing is deleted. Pressing an action offers to reopen in `--apply` |
 | `ferret --apply` | Allow real changes. Every one still asks for confirmation |
 | `ferret status` | Print the storage bar and exit |
 | `ferret --demo` | Try the dashboard with a simulated, bloated iPhone |
@@ -147,7 +147,7 @@ Open it with <kbd>w</kbd> or the **Tools** tab.
 - **Dry-run by default.** Real changes need `--apply` *and* a confirmation dialog whose focus starts on **Cancel**.
 - **Nothing runs on the iPhone.** ferret talks to it over the cable with Apple's own protocols (via `pymobiledevice3`).
 - **Crash logs are archived** to `~/Library/Application Support/ferret/crashlogs` before they are removed.
-- **App resets write a reinstall list first**, with App Store links. Chat apps that keep data on the phone (Zalo, WeChat, WhatsApp, Telegram…) are flagged *careful*.
+- **Delete & reinstall writes a reinstall list first**, with App Store links. Chat apps that keep data on the phone (Zalo, WeChat, WhatsApp, Telegram…) are flagged *careful*.
 - **The cache purge filler** lives at `/.ferret-purge-filler`, is deleted when the run ends, fails or is stopped, and is removed on the next scan if anything was ever left.
 - **Backups are never overwritten or deleted.** An older backup is renamed. Passwords are typed by you and never stored.
 - **Network:** ferret checks GitHub for a newer version at most once a day. Nothing about you or your phone is sent.

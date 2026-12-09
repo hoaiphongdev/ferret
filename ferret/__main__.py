@@ -135,8 +135,10 @@ def main(argv: list[str] | None = None) -> int:
     from .app import Ferret
 
     result = Ferret(apply_mode=args.apply, demo=args.demo, udid=args.udid).run()
-    if result == "relaunch":
+    if result in ("relaunch", "relaunch-apply"):
         rest = [a for i, a in enumerate(argv) if a != "--lang" and (i == 0 or argv[i - 1] != "--lang")]
+        if result == "relaunch-apply" and "--apply" not in rest:
+            rest.append("--apply")
         os.execv(sys.executable, [sys.executable, "-m", "ferret", *rest])
     return 0
 

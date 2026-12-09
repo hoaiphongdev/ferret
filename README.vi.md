@@ -77,7 +77,7 @@ Dung lượng từng app được tính ở nền (~20 giây) và lưu lại cho
 <td width="50%" valign="top">
 
 **🧹 Dọn có lưới an toàn**<br>
-Crash log và log phân tích được kéo về Mac lưu trữ rồi mới xoá. App nặng có thể đặt lại
+Crash log và log phân tích được kéo về Mac lưu trữ rồi mới xoá. App nặng có thể xoá & cài lại
 (gỡ từ Mac), danh sách link App Store để cài lại được ghi ra *trước khi* gỡ.
 
 </td>
@@ -90,7 +90,7 @@ Crash log và log phân tích được kéo về Mac lưu trữ rồi mới xoá
 <td width="50%" valign="top">
 
 **🛠 Công cụ mạnh hơn**<br>
-Khởi động lại iPhone từ Mac rồi tự đo lại. Ép iOS dọn cache bằng file mồi tạm, file mồi *luôn*
+Khởi động lại iPhone từ Mac rồi tự đo lại. Ép iOS dọn cache (chưa chắc hiệu quả, có đo trước/sau) bằng file mồi tạm, file mồi *luôn*
 được xoá. Hoặc chạy trình làm mới máy đầy đủ.
 
 </td>
@@ -115,7 +115,7 @@ Tiếng Việt và tiếng Anh trên toàn bộ giao diện và dòng lệnh. Ch
 1. **iPhone** cắm cáp, mở khoá, bấm “Tin cậy”. ferret nói chuyện qua giao thức của Apple, không cài gì lên máy.
 2. **Quét**: dung lượng trong ~1 giây, dung lượng từng app tính ở nền.
 3. **Chẩn đoán**: tách phần app với phần ảnh & dữ liệu hệ thống.
-4. **Chọn công cụ**: dọn (an toàn · vừa), khởi động lại (an toàn), ép dọn cache (thử nghiệm), làm mới máy (cách triệt để).
+4. **Chọn công cụ**: dọn (an toàn · vừa), khởi động lại (an toàn), ép dọn cache (chưa chắc hiệu quả), làm mới máy (cách triệt để).
 5. **Trước / sau**: GB và % cho mỗi lần chạy, lưu lịch sử thành biểu đồ.
 
 ## 🔁 Cách triệt để cho Dữ liệu hệ thống phình to
@@ -137,7 +137,7 @@ Mở bằng phím <kbd>w</kbd> hoặc tab **Công cụ**.
 
 | Lệnh | Làm gì |
 |---|---|
-| `ferret` | Mở giao diện ở chế độ **dry-run**: chỉ xem, không xoá gì |
+| `ferret` | Mở giao diện ở chế độ **dry-run**: chỉ xem, không xoá gì. Bấm một thao tác sẽ hỏi mở lại ở `--apply` |
 | `ferret --apply` | Cho phép thay đổi thật. Mỗi thao tác vẫn hỏi xác nhận |
 | `ferret status` | In thanh dung lượng rồi thoát |
 | `ferret --demo` | Thử giao diện với một iPhone giả lập bị phình |
@@ -153,7 +153,7 @@ Mở bằng phím <kbd>w</kbd> hoặc tab **Công cụ**.
 - **Mặc định dry-run.** Thay đổi thật cần `--apply` *và* một hộp xác nhận, con trỏ mặc định nằm ở **Huỷ**.
 - **Không chạy gì trên iPhone.** ferret nói chuyện qua cáp bằng giao thức của chính Apple (qua `pymobiledevice3`).
 - **Crash log được lưu trữ** ở `~/Library/Application Support/ferret/crashlogs` trước khi xoá.
-- **Đặt lại app luôn ghi danh sách cài lại trước**, kèm link App Store. App chat giữ dữ liệu trên máy (Zalo, WeChat, WhatsApp, Telegram…) được đánh dấu *cẩn thận*.
+- **Xoá & cài lại app luôn ghi danh sách cài lại trước**, kèm link App Store. App chat giữ dữ liệu trên máy (Zalo, WeChat, WhatsApp, Telegram…) được đánh dấu *cẩn thận*.
 - **File mồi khi ép dọn cache** nằm ở `/.ferret-purge-filler`, bị xoá khi xong, khi lỗi hay khi bấm dừng; lần quét sau tự dọn nếu còn sót.
 - **Không bao giờ ghi đè hay xoá backup.** Backup cũ được đổi tên. Mật khẩu do bạn gõ và không được lưu.
 - **Mạng:** ferret kiểm tra bản mới trên GitHub tối đa 1 lần/ngày. Không gửi thông tin gì về bạn hay iPhone.

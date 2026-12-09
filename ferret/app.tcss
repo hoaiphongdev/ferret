@@ -58,3 +58,4 @@ RefreshScreen { background: $background; }
 .step Input { margin-top: 1; width: 60; }
 .step Button { margin-top: 1; }
 .step ProgressBar { margin-top: 1; }
+#tools-mode { height: auto; padding: 1 1 0 1; margin-bottom: 1; }

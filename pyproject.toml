@@ -1,6 +1,6 @@
 [project]
 name = "ferret"
-version = "0.2.0"
+version = "0.2.1"
 description = "Check and clean iPhone storage from your Mac's terminal: a beautiful TUI with dry-run and before/after reports."
 readme = "README.md"
 license = "MIT"

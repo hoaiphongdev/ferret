@@ -48,7 +48,7 @@ def candidates(apps: list[AppUsage]) -> list[Target]:
         out.append(
             Target(
                 key=f"app:{a.bundle_id}",
-                title=tr('Đặt lại {0}').format(a.name),
+                title=tr('Xoá & cài lại {0}').format(a.name),
                 desc=desc,
                 risk=RISK_CAREFUL if local else RISK_MED,
                 default_on=False,

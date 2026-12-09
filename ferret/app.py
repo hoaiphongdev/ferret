@@ -127,6 +127,7 @@ class Ferret(App):
                             yield Button(tr('Dọn thật (a)'), id="btn-apply", variant="error")
             with TabPane(tr('Công cụ'), id="tools"):
                 with VerticalScroll():
+                    yield Static(id="tools-mode")
                     with Vertical(classes="tool", id="tool-restart"):
                         yield Static(id="tool-restart-text")
                         yield Button(tr('Khởi động lại & đo lại'), id="btn-restart", variant="primary")
@@ -166,7 +167,6 @@ class Ferret(App):
         self.query_one("#targets", SelectionList).border_title = tr('Chọn mục cần dọn (Space)')
         self.query_one("#guide-detail", Static).update(self._guide_text(0))
         self.query_one("#progress", ProgressBar).display = False
-        self.query_one("#btn-apply", Button).disabled = not self.apply_mode
         self._render_history()
         self.action_rescan()
         if not self.demo and not os.environ.get("FERRET_NO_UPDATE_CHECK"):
@@ -348,6 +348,7 @@ class Ferret(App):
     def on_resize(self) -> None:
         if self.phone:
             self.call_after_refresh(self._render_top_apps)
+            self.call_after_refresh(self._render_targets)
 
     def _render_top_apps(self) -> None:
         box = self.query_one("#top-apps", Static)
@@ -432,7 +433,11 @@ class Ferret(App):
     def _target_prompt(self, t: Target) -> Text:
         txt = Text()
         live = t.available and t.size > 0
-        txt.append(f"{t.title[:44]:<45}", Style(color=TEXT if live else MUTED))
+        width = (self.query_one("#targets").size.width or 72) - 10
+        risk_w = max(len(r) for r in RISK_COLOR)
+        title_w = max(16, min(48, width - 9 - 2 - risk_w))
+        title = t.title if len(t.title) <= title_w else t.title[: title_w - 1] + "…"
+        txt.append(f"{title:<{title_w}}", Style(color=TEXT if live else MUTED))
         size = human(t.size) if live else (tr('trống') if t.available else "—")
         txt.append(f"{size:>9}", Style(color="#9ece6a" if live else MUTED, bold=live))
         txt.append(f"  {t.risk}", Style(color=RISK_COLOR.get(t.risk, MUTED)))
@@ -508,9 +513,25 @@ class Ferret(App):
         rows = [(t.title, t.size, tr('tính phần dữ liệu; cài lại app thì phần app quay về') if t.mode == "uninstall" else "") for t in sel]
         self.push_screen(ResultScreen(RunResult(True, [device], rows)))
 
+    def offer_apply(self, what: str) -> None:
+        """Đang dry-run: hỏi có mở lại ở chế độ --apply không (thay vì nút im lặng)."""
+        if self.demo:
+            self.notify(tr('Chế độ demo không thay đổi gì trên iPhone.'), severity="warning")
+            return
+
+        def go(ok: bool | None) -> None:
+            if ok:
+                self.exit("relaunch-apply")
+
+        self.push_screen(ConfirmScreen([(what, 0, "")], kind="apply"), go)
+
     def action_apply(self) -> None:
         if not self.apply_mode:
-            self.notify(tr('Đang ở chế độ dry-run. Thoát rồi chạy: ferret --apply'), title=tr('Chưa dọn gì cả'), severity="warning", timeout=6)
+            sel = self._selected_targets()
+            if not sel:
+                self.notify(tr('Chưa chọn mục nào ở tab Dọn dẹp.'), severity="warning")
+                return
+            self.offer_apply(tr('Dọn {0} mục đã chọn').format(len(sel)))
             return
         if self.busy:
             return
@@ -551,10 +572,10 @@ class Ferret(App):
                 try:
                     results, note = await appreset.uninstall(targets_apps, self.udid, history.DATA_DIR)
                     for r in results:
-                        rows.append((tr('Đặt lại {0}').format(r.app.name), r.app.total if r.ok else 0, tr('đã gỡ') if r.ok else r.note))
+                        rows.append((tr('Xoá & cài lại {0}').format(r.app.name), r.app.total if r.ok else 0, tr('đã gỡ') if r.ok else r.note))
                     rows.append((tr('Danh sách cài lại'), 0, str(note)))
                 except Exception as e:
-                    rows.append((tr('Đặt lại app'), 0, tr('lỗi: {0}').format(e)[:120]))
+                    rows.append((tr('Xoá & cài lại app'), 0, tr('lỗi: {0}').format(e)[:120]))
                 bar.advance(len(uninstall))
             try:
                 self.phone = self.adopt(await iphone.snapshot(self.udid, with_apps=False))
@@ -575,7 +596,7 @@ class Ferret(App):
     # ---------- tools ----------
     def _render_tools(self) -> None:
         self.query_one("#tool-restart").border_title = tr('Khởi động lại từ Mac')
-        self.query_one("#tool-purge").border_title = tr('Ép iOS dọn cache  (thử nghiệm)')
+        self.query_one("#tool-purge").border_title = tr('Ép iOS dọn cache  (chưa chắc hiệu quả)')
         self.query_one("#tool-refresh").border_title = tr('Làm mới iPhone: backup → xoá → khôi phục')
         p = self.phone
         t = Text()
@@ -598,11 +619,17 @@ class Ferret(App):
             t.append(tr('\nĐang có một lần làm mới dở dang: mở lại để làm tiếp.'), Style(color=WARN, bold=True))
         self.query_one("#tool-refresh-text", Static).update(t)
         for bid in ("#btn-restart", "#btn-purge"):
-            self.query_one(bid, Button).disabled = not (self.apply_mode and p is not None)
-
-    def _need_apply(self) -> bool:
+            self.query_one(bid, Button).disabled = p is None
+        mode = Text()
         if not self.apply_mode:
-            self.notify(tr('Đang ở chế độ dry-run. Thoát rồi chạy: ferret --apply'), title=tr('Chưa làm gì cả'), severity="warning", timeout=6)
+            mode.append(" DRY-RUN ", Style(bgcolor="#9ece6a", color="#1a1b26", bold=True))
+            mode.append(tr('  Bấm một nút sẽ hỏi bạn có muốn mở lại ferret ở chế độ dọn thật (--apply) không. Chưa có gì bị thay đổi.'), Style(color=MUTED))
+        self.query_one("#tools-mode", Static).update(mode)
+        self.query_one("#tools-mode", Static).display = not self.apply_mode
+
+    def _need_apply(self, what: str = "") -> bool:
+        if not self.apply_mode:
+            self.offer_apply(what)
             return True
         if not self.phone or self.busy:
             return True
@@ -617,7 +644,7 @@ class Ferret(App):
 
     @on(Button.Pressed, "#btn-restart")
     def _btn_restart(self) -> None:
-        if self._need_apply():
+        if self._need_apply(tr('Khởi động lại iPhone')):
             return
         before = self.phone
 
@@ -634,7 +661,7 @@ class Ferret(App):
 
     @on(Button.Pressed, "#btn-purge")
     def _btn_purge(self) -> None:
-        if self._need_apply():
+        if self._need_apply(tr('Ép iOS dọn cache')):
             return
         before = self.phone
 
@@ -648,7 +675,7 @@ class Ferret(App):
                 self.push_screen(PurgeScreen(self.udid), done)
 
         need = max(0, before.free - purge.DEFAULT_MARGIN)
-        self.push_screen(ConfirmScreen([(tr('Ghi tạm ~{0} file mồi rồi xoá').format(human(need)), 0, tr('thử nghiệm'))], kind="purge"), go)
+        self.push_screen(ConfirmScreen([(tr('Ghi tạm ~{0} file mồi rồi xoá').format(human(need)), 0, tr('chưa chắc hiệu quả'))], kind="purge"), go)
 
     @work(exclusive=True, group="tool")
     async def measure_after_purge(self, before: IPhoneSnapshot, res: purge.PurgeResult) -> None:

@@ -49,7 +49,7 @@
 <rect x="400" y="144" width="4" height="78" rx="2" fill="#9ece6a"/>
 <text x="422" y="168" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Clean</text>
 <text x="422" y="198" class="sans" font-size="14.5" fill="#737aa2">crash &amp; analytics logs (archived first)</text>
-<text x="422" y="221" class="sans" font-size="14.5" fill="#737aa2">reset heavy apps + reinstall list</text>
+<text x="422" y="221" class="sans" font-size="14.5" fill="#737aa2">delete &amp; reinstall heavy apps</text>
 <rect x="707.34" y="146" width="105" height="23" rx="11.5" fill="#9ece6a"/><text x="760" y="160.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">SAFE · MEDIUM</text>
 <g filter="url(#shadow)"><rect x="400" y="252" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
 <rect x="400" y="266" width="4" height="78" rx="2" fill="#7aa2f7"/>
@@ -62,7 +62,7 @@
 <text x="422" y="412" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Force iOS to purge caches</text>
 <text x="422" y="442" class="sans" font-size="14.5" fill="#737aa2">filler file pushes iOS to drop purgeable</text>
 <text x="422" y="465" class="sans" font-size="14.5" fill="#737aa2">cache, filler is always deleted</text>
-<rect x="714.16" y="390" width="98" height="23" rx="11.5" fill="#e0af68"/><text x="763" y="404.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">EXPERIMENTAL</text>
+<rect x="741.44" y="390" width="71" height="23" rx="11.5" fill="#e0af68"/><text x="777" y="404.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1a1b26">UNPROVEN</text>
 <g filter="url(#shadow)"><rect x="400" y="496" width="430" height="106" rx="14" fill="#24283b" stroke="#3b4261"/></g>
 <rect x="400" y="510" width="4" height="78" rx="2" fill="#f7768e"/>
 <text x="422" y="534" class="sans" font-size="18" font-weight="750" fill="#c0caf5">Refresh the iPhone</text>

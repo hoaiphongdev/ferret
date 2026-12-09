@@ -51,7 +51,7 @@ class PurgeScreen(ModalScreen[purge.PurgeResult | None]):
         with Vertical(id="purge-box"):
             head = Text()
             head.append(tr(' ÉP DỌN CACHE '), Style(bgcolor=WARN, color="#1a1b26", bold=True))
-            head.append(tr('  thử nghiệm · file mồi luôn được xoá khi xong hoặc khi dừng'), Style(color=MUTED))
+            head.append(tr('  chưa chắc hiệu quả · file mồi luôn được xoá khi xong hoặc khi dừng'), Style(color=MUTED))
             yield Static(head)
             yield ProgressBar(id="purge-bar", show_eta=False)
             yield Static(id="purge-stats")
@@ -256,12 +256,12 @@ class RefreshScreen(Screen[None]):
             sec = self.query_one(f"#s{i}")
             sec.set_class(i == self.step, "current")
             sec.set_class(i < self.step, "done")
-        allow = self.apply_mode
-        self.query_one("#btn-enc", Button).disabled = not (allow and self.step == 1)
-        self.query_one("#btn-bk", Button).disabled = not (allow and self.step == 2)
+        # Dry-run không khoá nút (nút khoá bấm vào im lặng): bấm sẽ hỏi bật --apply, xem _gate().
+        self.query_one("#btn-enc", Button).disabled = self.step != 1
+        self.query_one("#btn-bk", Button).disabled = self.step != 2
         self.query_one("#btn-vf", Button).disabled = not (self.step == 3)
-        self.query_one("#btn-er", Button).disabled = not (allow and self.step == 4 and self.state.get("verified"))
-        self.query_one("#btn-rs", Button).disabled = not (allow and self.step == 5)
+        self.query_one("#btn-er", Button).disabled = not (self.step == 4 and self.state.get("verified"))
+        self.query_one("#btn-rs", Button).disabled = self.step != 5
         self.query_one("#btn-ms", Button).disabled = self.step != 6
         try:
             self.query_one(f"#s{self.step}").scroll_visible()
@@ -297,8 +297,17 @@ class RefreshScreen(Screen[None]):
             self._go(2 if enc and enc.ok else 1)
 
     # ---------- 2. mã hoá ----------
+    def _gate(self, what: str) -> bool:
+        """True nếu đang dry-run (đã hỏi bật --apply, không làm gì thêm)."""
+        if self.apply_mode:
+            return False
+        self.app.offer_apply(what)
+        return True
+
     @on(Button.Pressed, "#btn-enc")
     def _enc(self) -> None:
+        if self._gate(tr('Bật mã hoá backup')):
+            return
         p1, p2 = self.query_one("#pw1", Input).value, self.query_one("#pw2", Input).value
         if len(p1) < 6:
             self.app.notify(tr('Mật khẩu cần ít nhất 6 ký tự.'), severity="warning")
@@ -326,6 +335,8 @@ class RefreshScreen(Screen[None]):
     # ---------- 3. backup ----------
     @on(Button.Pressed, "#btn-bk")
     def _bk(self) -> None:
+        if self._gate(tr('Bắt đầu backup')):
+            return
         self.do_backup()
 
     @work(exclusive=True, group="refresh")
@@ -377,12 +388,16 @@ class RefreshScreen(Screen[None]):
     # ---------- 5. xoá máy (người dùng làm) ----------
     @on(Button.Pressed, "#btn-er")
     def _er(self) -> None:
+        if self._gate(tr('Tiếp tục làm mới iPhone')):
+            return
         self.state = backup.save_state(erased_confirmed=True)
         self._go(5)
 
     # ---------- 6. khôi phục ----------
     @on(Button.Pressed, "#btn-rs")
     def _rs(self) -> None:
+        if self._gate(tr('Khôi phục backup vào iPhone')):
+            return
         pw = self.query_one("#pw-restore", Input).value
         if not pw:
             self.app.notify(tr('Nhập mật khẩu backup.'), severity="warning")
