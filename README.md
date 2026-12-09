@@ -15,7 +15,7 @@
 
 ---
 
-Your iPhone says **System Data: 80 GB** and Settings gives you no button to fix it.
+Your iPhone keeps filling up with **System Data**, and Settings gives you no button to fix it.
 **ferret** plugs into the phone from your Mac and shows, in a fast, good-looking terminal dashboard,
 where the space actually goes. Then it cleans what can be cleaned and walks you through the one fix
 that really clears bloated System Data. Every step is **dry-run first** and shows **before → after in GB and %**.

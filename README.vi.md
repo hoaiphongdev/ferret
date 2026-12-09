@@ -15,7 +15,7 @@
 
 ---
 
-iPhone báo **Dữ liệu hệ thống: 80 GB** mà Cài đặt không có nút nào để dọn.
+**Dữ liệu hệ thống** trên iPhone cứ phình to mà Cài đặt không có nút nào để dọn.
 **ferret** kết nối với iPhone từ Mac và cho bạn thấy dung lượng thật sự đi đâu, trên một bảng điều khiển
 terminal nhanh và đẹp. Sau đó nó dọn những gì dọn được, và dẫn bạn qua cách duy nhất thật sự xoá được
 Dữ liệu hệ thống phình to. Bước nào cũng **dry-run trước** và hiện **trước → sau theo GB và %**.
