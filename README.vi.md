@@ -21,7 +21,7 @@ terminal nhanh và đẹp. Sau đó nó dọn những gì dọn được, và d�
 Dữ liệu hệ thống phình to. Bước nào cũng **dry-run trước** và hiện **trước → sau theo GB và %**.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash
 ```
 
 Rồi [kết nối iPhone với Mac](#-kết-nối-iphone-với-mac) và chạy:
@@ -180,7 +180,7 @@ ferret uninstall
 hoặc, khi không còn lệnh ferret:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash -s -- --uninstall
 ```
 
 Dữ liệu vẫn nằm ở `~/Library/Application Support/ferret` cho tới khi bạn xoá thư mục đó.

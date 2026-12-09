@@ -4,7 +4,7 @@ version = "0.2.1"
 description = "Check and clean iPhone storage from your Mac's terminal: a beautiful TUI with dry-run and before/after reports."
 readme = "README.md"
 license = "MIT"
-authors = [{ name = "phongnh2" }]
+authors = [{ name = "hoaiphongdev" }]
 requires-python = ">=3.11,<3.15"
 dependencies = ["pymobiledevice3>=11.70", "textual>=8.2"]
 keywords = ["iphone", "ios", "storage", "system-data", "cleaner", "tui", "textual", "macos"]
@@ -16,8 +16,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/phongnh2/ferret"
-Issues = "https://github.com/phongnh2/ferret/issues"
+Homepage = "https://github.com/hoaiphongdev/ferret"
+Issues = "https://github.com/hoaiphongdev/ferret/issues"
 
 [project.scripts]
 ferret = "ferret.__main__:main"

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# ferret installer · https://github.com/phongnh2/ferret
-#   install / update :  curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash
-#   uninstall        :  curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash -s -- --uninstall
+# ferret installer · https://github.com/hoaiphongdev/ferret
+#   install / update :  curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash
+#   uninstall        :  curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash -s -- --uninstall
 set -euo pipefail
 
-REPO="phongnh2/ferret"
+REPO="hoaiphongdev/ferret"
 SOURCE="git+https://github.com/${REPO}"
 DATA_DIR="$HOME/Library/Application Support/ferret"
 

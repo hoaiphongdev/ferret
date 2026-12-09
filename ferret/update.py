@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import __version__, config
 
-REPO = "phongnh2/ferret"
+REPO = "hoaiphongdev/ferret"
 SOURCE = f"git+https://github.com/{REPO}"
 RAW_VERSION = f"https://raw.githubusercontent.com/{REPO}/main/ferret/__init__.py"
 INSTALL = f"curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | bash"

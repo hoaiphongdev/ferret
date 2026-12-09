@@ -21,7 +21,7 @@ where the space actually goes. Then it cleans what can be cleaned and walks you 
 that really clears bloated System Data. Every step is **dry-run first** and shows **before → after in GB and %**.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash
 ```
 
 Then [connect your iPhone](#-connect-your-iphone) and run:
@@ -174,7 +174,7 @@ ferret uninstall
 or, without ferret on your PATH:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phongnh2/ferret/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/hoaiphongdev/ferret/main/install.sh | bash -s -- --uninstall
 ```
 
 Your data stays in `~/Library/Application Support/ferret` until you delete that folder.
